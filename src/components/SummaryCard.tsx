@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
+import { COLORS } from '../theme/colors';
 import type { SummaryCardProps } from '../types/dashboard';
 
 const SummaryCard = ({
@@ -52,7 +53,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 12,
     borderRadius: 12,
-    backgroundColor: '#ffffff',
+    backgroundColor: COLORS.surface,
   },
   cardPressed: {
     opacity: 0.75,
@@ -68,7 +69,7 @@ const styles = StyleSheet.create({
     marginLeft: 9,
   },
   statLabel: {
-    color: '#4d5b70',
+    color: COLORS.textSecondary,
     fontSize: 11,
   },
   statValue: {
