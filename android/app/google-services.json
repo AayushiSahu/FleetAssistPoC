@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "953342077220",
+    "project_id": "rnfleetassist",
+    "storage_bucket": "rnfleetassist.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:953342077220:android:208e913faf78d2a70aabb1",
+        "android_client_info": {
+          "package_name": "com.fleetassistpoc"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCmqAalDmAYY5yPGoLL5aWblw66dsnRkzo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

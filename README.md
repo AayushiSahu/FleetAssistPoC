@@ -1,5 +1,42 @@
 This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
 
+## Source organization
+
+- `src/components`: reusable UI components shared by screens.
+- `src/constants`: app defaults, filters, and icon-name mappings.
+- `src/data`: typed mock fleet data and domain models.
+- `src/hooks`: typed Redux dispatch and selector hooks.
+- `src/redux`: Redux Toolkit feature slices and an AsyncStorage-persisted store.
+- `src/services`: Firebase initialization and Firestore data operations.
+- `src/screens`: screen-level UI and screen-specific behavior.
+- `src/types`: screen props, app state, and navigation types.
+
+## Firebase backend
+
+The app uses Firebase Email/Password Authentication. Sign-in accounts must be
+created by an administrator in Firebase Console; in-app registration is not
+enabled. Enable the Email/Password provider in Firebase Authentication. The
+login screen's Remember Me option controls whether the session is persisted in
+AsyncStorage, and the Forgot Password action sends a Firebase reset email.
+
+After sign-in, the app syncs the user's profile and loads the `drivers`,
+`vehicles`, `trips`, and `alerts` Firestore collections. Empty fleet collections
+are initialized from the sample data in `src/data`; supported changes are saved
+to Firestore before Redux is updated. Enable Cloud Firestore and configure
+Security Rules for authenticated access; do not use open read/write rules in
+production. Android Firebase options are read from
+`android/app/google-services.json`; iOS needs its own Firebase configuration.
+
+## Map setup
+
+The live-tracking screen uses `react-native-maps`. Android requires a Google
+Maps SDK for Android API key. Add `MAPS_API_KEY=your-key` to
+`android/local.properties` (do not commit the key); enable Maps SDK for Android
+and restrict the key to this app in Google Cloud Console. Vehicle records
+currently store city names only, so map markers point to approximate city
+centers rather than live GPS positions. After installing native dependencies,
+run `npx pod-install` before building for iOS.
+
 # Getting Started
 
 > **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
