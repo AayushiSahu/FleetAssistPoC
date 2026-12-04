@@ -6,6 +6,7 @@ import AppNavigator from './src/navigation/AppNavigator';
 
 const App = () => (
   <Provider store={store}>
+    //restores the state of the app from persisted storage before rendering the app
     <PersistGate loading={null} persistor={persistor}>
       <AppNavigator />
     </PersistGate>
