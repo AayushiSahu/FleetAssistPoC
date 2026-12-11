@@ -8,14 +8,13 @@ const SummaryCard = ({
   label,
   value,
   icon,
-  tint,
   markerColor,
   onPress,
 }: SummaryCardProps) => {
   const contents = (
     <>
-      <View style={[styles.statMarker, { backgroundColor: tint }]}>
-        <Icon name={icon} size={20} color={markerColor} />
+      <View style={[styles.statMarker]}>
+        <Icon name={icon} size={26} color={markerColor} />
       </View>
       <View style={styles.statText}>
         <Text style={styles.statLabel}>{label}</Text>
@@ -53,7 +52,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 12,
     borderRadius: 12,
-    backgroundColor: COLORS.surface,
+    backgroundColor: 'rgb(232, 245, 234)',
   },
   cardPressed: {
     opacity: 0.75,

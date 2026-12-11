@@ -12,7 +12,6 @@ export type SummaryCardProps = {
   label: string;
   value: string;
   icon: string;
-  tint: string;
   markerColor: string;
   onPress?: () => void;
 };

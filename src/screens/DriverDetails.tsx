@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   Alert,
+  Image,
   Pressable,
   StyleSheet,
   Text,
@@ -117,11 +118,11 @@ const DriverDetails = ({
 
         <View style={styles.profile}>
           <View
-            style={[
-              styles.avatar,
-              { backgroundColor: driver.avatarColor },
-            ]}>
-            <Text style={styles.avatarText}>{initials}</Text>
+            >
+            <Image
+                  source={require('../assets/images/user_image.png')}
+                  style={styles.avatarImage}
+                />
           </View>
           {editing ? (
             <TextInput
@@ -281,6 +282,16 @@ const styles = StyleSheet.create({
     borderRadius: 43,
     marginBottom: 9,
   },
+  avatarImage: {
+    width: 82,
+    height: 82,
+    borderRadius: 50,
+    borderWidth: 0.4,
+    borderColor: '#c9cccf',
+    marginRight: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   avatarText: {
     color: '#293750',
     fontSize: 22,
@@ -325,7 +336,7 @@ const styles = StyleSheet.create({
     color: '#c83c42',
   },
   detailsCard: {
-    paddingHorizontal: 10,
+    paddingHorizontal: 18,
     paddingVertical: 3,
     borderRadius: 15,
     marginBottom: 18,
@@ -335,7 +346,7 @@ const styles = StyleSheet.create({
     minHeight: 42,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    // justifyContent: 'space-between',
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: '#e5e9ef',
   },
@@ -346,6 +357,7 @@ const styles = StyleSheet.create({
   detailHeading: {
     flexDirection: 'row',
     alignItems: 'center',
+    width: 160,
   },
   detailIcon: {
     marginRight: 7,

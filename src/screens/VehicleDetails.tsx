@@ -49,11 +49,7 @@ const VehicleDetailRow = ({
   </View>
 );
 
-const VehicleDetails = ({
-  vehicle,
-  onBack,
-  onSave,
-}: VehicleDetailsProps) => {
+const VehicleDetails = ({ vehicle, onBack, onSave }: VehicleDetailsProps) => {
   const [editing, setEditing] = useState(false);
   const [type, setType] = useState(vehicle.type);
   const [model, setModel] = useState(vehicle.model);
@@ -86,7 +82,10 @@ const VehicleDetails = ({
   };
 
   const showLocation = () => {
-    Alert.alert('Vehicle Location', `${vehicle.plateNumber} is in ${vehicle.location}.`);
+    Alert.alert(
+      'Vehicle Location',
+      `${vehicle.plateNumber} is in ${vehicle.location}.`,
+    );
   };
 
   return (
@@ -97,7 +96,8 @@ const VehicleDetails = ({
             style={styles.backButton}
             onPress={onBack}
             accessibilityRole="button"
-            accessibilityLabel="Back to vehicles">
+            accessibilityLabel="Back to vehicles"
+          >
             <Icon name="arrow-back" size={23} color="#25344e" />
           </Pressable>
           <Text style={styles.headerTitle}>Vehicle Details</Text>
@@ -106,7 +106,7 @@ const VehicleDetails = ({
 
         <View style={styles.vehicleImageContainer}>
           <Image
-            source={require('../assets/images/truck_image.png')}
+            source={require('../assets/images/vehicle_image.png')}
             style={styles.vehicleImage}
             resizeMode="contain"
             accessibilityLabel={`${vehicle.type} illustration`}
@@ -121,18 +121,20 @@ const VehicleDetails = ({
               vehicle.status === 'Running'
                 ? styles.runningBadge
                 : vehicle.status === 'Parked'
-                  ? styles.parkedBadge
-                  : styles.maintenanceBadge,
-            ]}>
+                ? styles.parkedBadge
+                : styles.maintenanceBadge,
+            ]}
+          >
             <Text
               style={[
                 styles.statusText,
                 vehicle.status === 'Running'
                   ? styles.runningText
                   : vehicle.status === 'Parked'
-                    ? styles.parkedText
-                    : styles.maintenanceText,
-              ]}>
+                  ? styles.parkedText
+                  : styles.maintenanceText,
+              ]}
+            >
               {vehicle.status}
             </Text>
           </View>
@@ -166,12 +168,10 @@ const VehicleDetails = ({
                 min: 0,
                 max: 100,
                 now: vehicle.fuelLevel,
-              }}>
+              }}
+            >
               <View
-                style={[
-                  styles.fuelFill,
-                  { width: `${vehicle.fuelLevel}%` },
-                ]}
+                style={[styles.fuelFill, { width: `${vehicle.fuelLevel}%` }]}
               />
             </View>
           </View>
@@ -195,7 +195,8 @@ const VehicleDetails = ({
                 pressed && styles.buttonPressed,
               ]}
               onPress={handleSave}
-              accessibilityRole="button">
+              accessibilityRole="button"
+            >
               <Text style={styles.primaryButtonText}>Save Changes</Text>
             </Pressable>
             <Pressable
@@ -205,7 +206,8 @@ const VehicleDetails = ({
                 setModel(vehicle.model);
                 setEditing(false);
               }}
-              accessibilityRole="button">
+              accessibilityRole="button"
+            >
               <Text style={styles.secondaryButtonText}>Cancel</Text>
             </Pressable>
           </View>
@@ -217,8 +219,14 @@ const VehicleDetails = ({
                 pressed && styles.buttonPressed,
               ]}
               onPress={showLocation}
-              accessibilityRole="button">
-              <Icon name="location-on" size={18} color="#ffffff" style={styles.mapButtonSymbol} />
+              accessibilityRole="button"
+            >
+              <Icon
+                name="location-on"
+                size={18}
+                color="#ffffff"
+                style={styles.mapButtonSymbol}
+              />
               <Text style={styles.primaryButtonText}>View on Map</Text>
             </Pressable>
             <Pressable
@@ -227,8 +235,14 @@ const VehicleDetails = ({
                 pressed && styles.editButtonPressed,
               ]}
               onPress={() => setEditing(true)}
-              accessibilityRole="button">
-              <Icon name="edit" size={17} color="#2878ed" style={styles.editButtonSymbol} />
+              accessibilityRole="button"
+            >
+              <Icon
+                name="edit"
+                size={17}
+                color="#2878ed"
+                style={styles.editButtonSymbol}
+              />
               <Text style={styles.editButtonText}>Edit Vehicle</Text>
             </Pressable>
           </>
@@ -275,10 +289,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   vehicleImage: {
-    width: 210,
-    height: 130,
-        transform: [{ scaleX: -1 }],
-
+    width: 320,
+    height: 150,
+    resizeMode: 'contain',
   },
   vehicleTitleRow: {
     flexDirection: 'row',
@@ -330,13 +343,13 @@ const styles = StyleSheet.create({
     minHeight: 42,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: '#e5e9ef',
   },
   detailHeading: {
     flexDirection: 'row',
     alignItems: 'center',
+    width: 160,
   },
   detailIcon: {
     marginRight: 7,

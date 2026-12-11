@@ -44,8 +44,7 @@ const DashboardScreen = ({
           <SummaryCard
             label="Drivers"
             value="24"
-            icon="people"
-            tint="#d9f4e8"
+            icon="person"
             markerColor="#1caa71"
             onPress={onOpenDrivers}
           />
@@ -53,7 +52,6 @@ const DashboardScreen = ({
             label="Vehicles"
             value="18"
             icon="local-shipping"
-            tint="#e0ecff"
             markerColor="#2878ed"
             onPress={onOpenVehicles}
           />
@@ -61,15 +59,13 @@ const DashboardScreen = ({
             label="Active Trips"
             value="12"
             icon="route"
-            tint="#fff0d9"
             markerColor="#f08c22"
             onPress={onOpenTrips}
           />
           <SummaryCard
             label="Alerts"
             value="5"
-            icon="warning"
-            tint="#ffe3e3"
+            icon="add-alert"
             markerColor="#e5484d"
             onPress={onOpenAlerts}
           />
@@ -126,7 +122,7 @@ const DashboardScreen = ({
           onPress={onOpenDrivers}
           accessibilityRole="button"
         >
-          <Icon name="people-outline" size={21} color="#768196" />
+          <Icon name="person" size={21} color="#768196" />
           <Text style={styles.tabText}>Drivers</Text>
         </Pressable>
         <Pressable

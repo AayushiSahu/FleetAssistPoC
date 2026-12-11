@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import {
   FlatList,
+  Image,
   Pressable,
   StyleSheet,
   Text,
@@ -10,9 +11,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 
-import type {
-  DriverListProps,
-} from '../types/driverList';
+import type { DriverListProps } from '../types/driverList';
 import getInitials from '../utils/getInitials';
 
 const DriverList = ({
@@ -43,7 +42,8 @@ const DriverList = ({
             style={styles.backButton}
             onPress={onBack}
             accessibilityRole="button"
-            accessibilityLabel="Back to dashboard">
+            accessibilityLabel="Back to dashboard"
+          >
             <Icon name="arrow-back" size={23} color="#25344e" />
           </Pressable>
           <Text style={styles.title}>Drivers</Text>
@@ -79,14 +79,13 @@ const DriverList = ({
                 ]}
                 onPress={() => onSelectDriver(item)}
                 accessibilityRole="button"
-                accessibilityLabel={`View ${item.name}, ${item.status}`}>
-                <View
-                  style={[
-                    styles.avatar,
-                    { backgroundColor: item.avatarColor },
-                  ]}>
-                  <Text style={styles.avatarText}>{initials}</Text>
-                </View>
+                accessibilityLabel={`View ${item.name}, ${item.status}`}
+              >
+                <Image
+                  source={require('../assets/images/user_image.png')}
+                  style={styles.avatarImage}
+                />
+
                 <View style={styles.driverInfo}>
                   <Text style={styles.driverName}>{item.name}</Text>
                   <Text style={styles.license}>{item.licenseNumber}</Text>
@@ -97,14 +96,16 @@ const DriverList = ({
                     item.status === 'Active'
                       ? styles.activeBadge
                       : styles.inactiveBadge,
-                  ]}>
+                  ]}
+                >
                   <Text
                     style={[
                       styles.statusText,
                       item.status === 'Active'
                         ? styles.activeText
                         : styles.inactiveText,
-                    ]}>
+                    ]}
+                  >
                     {item.status}
                   </Text>
                 </View>
@@ -122,7 +123,8 @@ const DriverList = ({
           ]}
           onPress={onAddDriver}
           accessibilityRole="button"
-          accessibilityLabel="Add driver">
+          accessibilityLabel="Add driver"
+        >
           <Icon name="add" size={30} color="#ffffff" />
         </Pressable>
       </View>
@@ -152,6 +154,12 @@ const styles = StyleSheet.create({
     width: 38,
     height: 42,
     justifyContent: 'center',
+  },
+  avatarImage: {
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    marginRight: 12,
   },
   title: {
     color: '#1b2942',
@@ -202,11 +210,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#ffffff',
   },
-  avatarText: {
-    color: '#293750',
-    fontSize: 12,
-    fontWeight: '700',
-  },
+
   driverInfo: {
     flex: 1,
     marginLeft: 10,
@@ -220,8 +224,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
     color: '#6b778c',
     fontSize: 12,
-        fontWeight: '400',
-
+    fontWeight: '400',
   },
   statusBadge: {
     minWidth: 56,

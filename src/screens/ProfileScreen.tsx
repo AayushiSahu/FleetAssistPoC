@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   Alert,
+  Image,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -48,9 +49,10 @@ const ProfileScreen = ({
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.scrollContent}>
           <View style={styles.profileHeader}>
-            <View style={styles.avatar}>
-              <Text style={styles.avatarText}>{initials || 'AD'}</Text>
-            </View>
+            <Image
+                  source={require('../assets/images/user_image.png')}
+                  style={styles.avatarImage}
+                />
             <Text style={styles.name}>{username || 'Admin User'}</Text>
             <Text style={styles.email}>{email}</Text>
           </View>
@@ -144,6 +146,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingTop: 16,
     paddingBottom: 20,
+  },
+   avatarImage: {
+    width: 82,
+    height: 82,
+    borderRadius: 50,
+    borderWidth: 0.4,
+    borderColor: '#c9cccf',
+    marginRight: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   avatar: {
     width: 82,
